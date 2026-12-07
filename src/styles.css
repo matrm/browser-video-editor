@@ -1,0 +1,1363 @@
+:root {
+	--bg: #14161a;
+	--bg-elevated: #1c1f26;
+	--bg-input: #23272f;
+	--border: #2e333d;
+	--border-strong: #49505e;
+	--text: #e6e8ec;
+	--text-muted: #9aa1ad;
+	--accent: #4c8dff;
+	--accent-strong: #6ba1ff;
+	--danger: #e5534b;
+	--warning: #e0a63c;
+	--radius: 8px;
+	--font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+html,
+body {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font);
+	font-size: 14px;
+	overflow: hidden;
+}
+
+button {
+	font: inherit;
+	color: var(--text);
+	background: var(--bg-input);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+/* Clicking or dragging a control should not select the text inside it, since the
+   pointer lands on that text while the control is used. */
+button,
+label,
+.media-row,
+.timeline-body,
+.timeline-ruler,
+.timeline-track,
+.timeline-clip {
+	user-select: none;
+}
+
+button:hover:not(:disabled) {
+	border-color: var(--border-strong);
+}
+
+button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+button:focus-visible,
+select:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+button.primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #ffffff;
+}
+
+button.primary:hover:not(:disabled) {
+	background: var(--accent-strong);
+}
+
+button.danger {
+	border-color: rgba(229, 83, 75, 0.6);
+	color: #ff9a94;
+}
+
+button.icon {
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+select {
+	font: inherit;
+	background: var(--bg-input);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 6px 8px;
+}
+
+h2 {
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-muted);
+	margin: 0 0 8px;
+}
+
+.hint {
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 1.5;
+	margin: 0;
+}
+
+/* A panel description sits between the tabs and the settings, so a rule keeps
+   it from reading as part of the first field. */
+.panel-hint {
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--border);
+}
+
+#app {
+	height: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	overflow: hidden;
+}
+
+#app.is-dragging {
+	outline: 2px dashed var(--accent);
+	outline-offset: -6px;
+}
+
+.app-header {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 3px 8px;
+	background: var(--bg-elevated);
+	border-bottom: 1px solid var(--border);
+}
+
+.menu {
+	position: relative;
+}
+
+.menu-button {
+	padding: 3px 8px;
+	background: transparent;
+	border: none;
+	border-radius: 6px;
+}
+
+.menu-button:hover:not(:disabled) {
+	background: var(--bg-input);
+	border-color: transparent;
+}
+
+.menu-dropdown {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	min-width: 170px;
+	padding: 4px;
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.menu-dropdown button {
+	padding: 6px 10px;
+	text-align: left;
+	background: transparent;
+	border: none;
+	border-radius: 6px;
+}
+
+.menu-dropdown button:hover:not(:disabled) {
+	background: var(--bg-input);
+	border-color: transparent;
+}
+
+.menu-dropdown .menu-separator {
+	height: 1px;
+	margin: 4px 6px;
+	background: var(--border);
+}
+
+.confirm-dialog {
+	width: min(360px, 90vw);
+	padding: 0;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--bg-elevated);
+	color: var(--text);
+}
+
+.confirm-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.confirm-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px;
+}
+
+.confirm-message {
+	margin: 0;
+}
+
+.confirm-actions {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+}
+
+.app-main {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr) 300px;
+	min-width: 0;
+	min-height: 0;
+}
+
+.media-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	min-height: 0;
+	padding: 14px;
+	overflow-y: auto;
+	background: var(--bg-elevated);
+	border-right: 1px solid var(--border);
+}
+
+.preview-panel {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	border-right: 1px solid var(--border);
+}
+
+.preview-stage {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	background: #000000;
+	overflow: hidden;
+}
+
+.preview-frame {
+	position: absolute;
+	background: #000000;
+}
+
+/* Marks the project's output edges, the crop when one is set and otherwise the
+   frame, so it reads apart from the black stage around it and from any
+   letterboxing inside it and it is clear what area the exported video covers. */
+.preview-frame::after {
+	content: '';
+	position: absolute;
+	left: var(--frame-left, 0);
+	top: var(--frame-top, 0);
+	width: var(--frame-width, 100%);
+	height: var(--frame-height, 100%);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	pointer-events: none;
+	z-index: 4;
+}
+
+.preview-video,
+.preview-image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.preview-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+}
+
+.preview-empty {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	color: var(--text-muted);
+}
+
+.preview-source {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	color: var(--text-muted);
+	background: #000000;
+}
+
+.preview-source[hidden] {
+	display: none;
+}
+
+.preview-source-icon .icon-svg {
+	width: 40px;
+	height: 40px;
+}
+
+.preview-source-name {
+	max-width: 80%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 12px;
+}
+
+.preview-pill {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	gap: 6px;
+	padding: 4px 6px;
+	background: rgba(0, 0, 0, 0.65);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	z-index: 5;
+}
+
+.preview-pill[hidden] {
+	display: none;
+}
+
+.preview-pill button {
+	padding: 3px 10px;
+	font-size: 11px;
+	border-radius: 999px;
+}
+
+.preview-scrubber {
+	position: absolute;
+	left: 10px;
+	right: 10px;
+	bottom: 8px;
+	height: 16px;
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+	z-index: 3;
+	touch-action: none;
+}
+
+.preview-scrubber[hidden] {
+	display: none;
+}
+
+.preview-scrubber-track {
+	position: relative;
+	width: 100%;
+	height: 4px;
+	background: rgba(255, 255, 255, 0.25);
+	border-radius: 2px;
+}
+
+.preview-scrubber-fill {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 0%;
+	background: var(--accent);
+	border-radius: 2px;
+}
+
+.preview-scrubber-thumb {
+	position: absolute;
+	top: 50%;
+	left: 0%;
+	width: 12px;
+	height: 12px;
+	margin-top: -6px;
+	margin-left: -6px;
+	background: #ffffff;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.transport {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	background: var(--bg-elevated);
+	border-top: 1px solid var(--border);
+}
+
+.transport-buttons {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.transport-time {
+	justify-self: end;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+
+.transport-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px 8px;
+}
+
+.transport-clip {
+	justify-self: start;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--text-muted);
+}
+
+.crop-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.crop-overlay.is-interactive {
+	pointer-events: auto;
+	cursor: crosshair;
+}
+
+.crop-overlay.is-interactive .crop-box {
+	cursor: move;
+}
+
+.crop-area {
+	position: absolute;
+}
+
+.crop-mask {
+	position: absolute;
+	background: rgba(0, 0, 0, 0.55);
+}
+
+.crop-overlay:not(.is-masked) .crop-mask {
+	display: none;
+}
+
+.crop-box {
+	position: absolute;
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.crop-overlay:not(.is-interactive) .crop-box {
+	border-style: dashed;
+}
+
+.crop-handle {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background: #ffffff;
+	border: 1px solid #000000;
+	border-radius: 2px;
+}
+
+.crop-overlay:not(.is-interactive) .crop-handle {
+	display: none;
+}
+
+.crop-handle[data-handle="nw"] {
+	left: -5px;
+	top: -5px;
+	cursor: nwse-resize;
+}
+
+.crop-handle[data-handle="n"] {
+	left: calc(50% - 5px);
+	top: -5px;
+	cursor: ns-resize;
+}
+
+.crop-handle[data-handle="ne"] {
+	right: -5px;
+	top: -5px;
+	cursor: nesw-resize;
+}
+
+.crop-handle[data-handle="e"] {
+	right: -5px;
+	top: calc(50% - 5px);
+	cursor: ew-resize;
+}
+
+.crop-handle[data-handle="se"] {
+	right: -5px;
+	bottom: -5px;
+	cursor: nwse-resize;
+}
+
+.crop-handle[data-handle="s"] {
+	left: calc(50% - 5px);
+	bottom: -5px;
+	cursor: ns-resize;
+}
+
+.crop-handle[data-handle="sw"] {
+	left: -5px;
+	bottom: -5px;
+	cursor: nesw-resize;
+}
+
+.crop-handle[data-handle="w"] {
+	left: -5px;
+	top: calc(50% - 5px);
+	cursor: ew-resize;
+}
+
+.inspector {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 14px;
+	overflow-y: auto;
+	background: var(--bg);
+}
+
+.inspector-section {
+	min-width: 0;
+	padding: 12px;
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+.history-body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.history-item {
+	display: block;
+	flex: 0 0 auto;
+	width: 100%;
+	min-width: 0;
+	padding: 6px 8px;
+	overflow: hidden;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--radius);
+	color: var(--text);
+	font: inherit;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.history-item:hover:not(:disabled):not(.is-current) {
+	background: var(--bg-input);
+}
+
+.history-item.is-current {
+	border-color: var(--accent);
+	background: var(--bg-input);
+	opacity: 1;
+	cursor: default;
+}
+
+.history-item.is-undone {
+	color: var(--text-muted);
+	opacity: 0.6;
+}
+
+.media-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.media-header h2 {
+	margin: 0;
+}
+
+.media-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* The add button sits on the meta line at the bottom right rather than beside the
+   name, so the name gets the full width the thumbnail leaves. */
+.media-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas:
+		'thumb name name'
+		'meta meta add';
+	align-items: center;
+	gap: 4px 8px;
+	padding: 6px 8px;
+	background: var(--bg-input);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	cursor: pointer;
+}
+
+.media-row:hover {
+	border-color: var(--border-strong);
+}
+
+.media-row.is-selected {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 1px var(--accent);
+}
+
+.media-thumb {
+	grid-area: thumb;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 32px;
+	overflow: hidden;
+	background: #000000;
+	border-radius: 4px;
+	color: var(--text-muted);
+}
+
+.media-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.media-thumb.is-audio .icon-svg {
+	width: 18px;
+	height: 18px;
+}
+
+/* The name gets two lines: at this width a single one showed a handful of
+   characters before the ellipsis, and a filename is what identifies a file. */
+.media-name {
+	grid-area: name;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	line-height: 1.25;
+}
+
+.media-meta {
+	grid-area: meta;
+	display: flex;
+	gap: 10px;
+	min-width: 0;
+	color: var(--text-muted);
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+.media-meta-part {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.media-add {
+	grid-area: add;
+}
+
+.selection-name {
+	margin: 0 0 8px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.detail-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 3px 0;
+	color: var(--text-muted);
+}
+
+.detail-value {
+	color: var(--text);
+	font-variant-numeric: tabular-nums;
+}
+
+.selection-section {
+	margin-top: 12px;
+	padding-top: 10px;
+	border-top: 1px solid var(--border);
+}
+
+.selection-section h3 {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.timeline {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	max-height: 50vh;
+	overflow-y: auto;
+	background: var(--bg-elevated);
+	border-top: 1px solid var(--border);
+}
+
+.timeline-toolbar {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 10px;
+	background: var(--bg-elevated);
+	border-bottom: 1px solid var(--border);
+}
+
+.timeline-actions,
+.timeline-zoom {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.timeline-body {
+	display: flex;
+	min-width: 0;
+}
+
+/* The gutter hugs its widest track header, so the buttons stay beside the
+   timeline instead of leaving a gap. */
+.timeline-gutter {
+	flex: 0 0 auto;
+	background: var(--bg-elevated);
+	border-right: 1px solid var(--border);
+}
+
+.timeline-gutter-ruler {
+	height: 22px;
+	border-bottom: 1px solid var(--border);
+}
+
+.track-header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 52px;
+	margin-bottom: 6px;
+	padding: 0 6px 0 10px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.track-volume-popup {
+	position: absolute;
+	right: 6px;
+	bottom: calc(50% + 4px);
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	width: 44px;
+	padding: 6px 0;
+	transform: translateX(-50%);
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	cursor: default;
+}
+
+.track-volume-popup[hidden] {
+	display: none;
+}
+
+.track-volume-popup input[type="range"] {
+	writing-mode: vertical-lr;
+	direction: rtl;
+	width: 8px;
+	height: 88px;
+	accent-color: var(--accent);
+}
+
+.track-volume-value {
+	width: 100%;
+	font-size: 10px;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	color: var(--text-muted);
+}
+
+.track-header:hover {
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.track-header.is-selected {
+	background: rgba(76, 141, 255, 0.12);
+}
+
+.track-label {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.track-header.is-off .track-label {
+	opacity: 0.5;
+}
+
+.icon-svg {
+	width: 14px;
+	height: 14px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.track-lock,
+.track-toggle,
+.track-delete {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	color: var(--text-muted);
+	background: transparent;
+	border-color: transparent;
+	border-radius: 6px;
+}
+
+.track-lock:hover:not(:disabled),
+.track-toggle:hover:not(:disabled),
+.track-delete:hover:not(:disabled) {
+	color: var(--text);
+	background: var(--bg-input);
+	border-color: transparent;
+}
+
+/* Toggled states keep their tint on hover so they always read as active. */
+.track-toggle.is-off,
+.track-toggle.is-off:hover:not(:disabled) {
+	color: #ff9a94;
+	background: rgba(229, 83, 75, 0.14);
+	border-color: rgba(229, 83, 75, 0.45);
+}
+
+.track-lock.is-on,
+.track-lock.is-on:hover:not(:disabled) {
+	color: var(--warning);
+	background: rgba(224, 166, 60, 0.16);
+	border-color: rgba(224, 166, 60, 0.45);
+}
+
+.track-delete:hover:not(:disabled) {
+	color: #ff9a94;
+}
+
+.timeline-track.is-off .timeline-clip {
+	opacity: 0.35;
+}
+
+.timeline-track.is-locked .timeline-clip {
+	cursor: default;
+}
+
+.timeline-track.is-locked .timeline-clip .clip-handle {
+	display: none;
+}
+
+.slider-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+}
+
+.slider-row input[type="range"] {
+	flex: 1;
+	min-width: 0;
+	accent-color: var(--accent);
+}
+
+.timeline-scroll {
+	flex: 1;
+	min-width: 0;
+	overflow-x: auto;
+}
+
+.timeline-content {
+	position: relative;
+	min-width: 100%;
+}
+
+.timeline-ruler {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 22px;
+	border-bottom: 1px solid var(--border);
+	cursor: ew-resize;
+}
+
+.timeline-rows {
+	padding-top: 22px;
+}
+
+.ruler-tick {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	padding-left: 4px;
+	border-left: 1px solid var(--border);
+	color: var(--text-muted);
+	font-size: 10px;
+	line-height: 22px;
+	white-space: nowrap;
+	user-select: none;
+}
+
+.ruler-tick.is-end {
+	transform: translateX(-100%);
+	padding-left: 0;
+	padding-right: 4px;
+	border-left: none;
+	border-right: 1px solid var(--border);
+	text-align: right;
+}
+
+.timeline-track {
+	position: relative;
+	height: 52px;
+	margin-bottom: 6px;
+}
+
+.timeline-track.is-selected {
+	background: rgba(76, 141, 255, 0.06);
+}
+
+.timeline-clip {
+	position: absolute;
+	top: 4px;
+	height: 44px;
+	overflow: hidden;
+	padding: 0 8px;
+	background: linear-gradient(180deg, #2f3644, #262c38);
+	border: 1px solid var(--border-strong);
+	border-radius: 6px;
+	cursor: grab;
+}
+
+.timeline-clip.is-dragging {
+	z-index: 2;
+	cursor: grabbing;
+	border-color: var(--accent);
+}
+
+.timeline-clip.is-selected {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 1px var(--accent);
+}
+
+.timeline-clip-label {
+	display: block;
+	margin: 0 -8px;
+	padding: 5px 10px;
+	color: var(--text-muted);
+	font-size: 11px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+/* Thumbnails fill the clip between its trim handles, so the handles never
+   cover them. */
+.timeline-clip.is-video,
+.timeline-clip.is-image {
+	background-origin: content-box;
+	background-clip: content-box;
+}
+
+/* Video clips show one captured frame at their head. */
+.timeline-clip.is-video {
+	background-color: #1c2129;
+	background-image: var(--clip-thumb);
+	background-repeat: no-repeat;
+	background-position: left center;
+	background-size: auto 100%;
+}
+
+/* Images fill their whole clip with the picture itself. */
+.timeline-clip.is-image {
+	background-color: #1c2129;
+	background-image: var(--clip-thumb);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+}
+
+/* The label sits over the thumbnail, so it needs its own contrast. */
+.timeline-clip.has-thumbnail .timeline-clip-label {
+	color: #f4f7fb;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.65);
+}
+
+.clip-handle {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 8px;
+	display: none;
+	background: rgba(76, 141, 255, 0.7);
+	cursor: ew-resize;
+}
+
+.timeline-clip.is-selected .clip-handle {
+	display: block;
+}
+
+.clip-handle-start {
+	left: 0;
+}
+
+.clip-handle-end {
+	right: 0;
+}
+
+.timeline-playhead {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 2px;
+	background: #ff5a5a;
+	pointer-events: none;
+	z-index: 5;
+}
+
+.timeline-playhead::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -4px;
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 6px solid #ff5a5a;
+}
+
+.export-dialog,
+.resolution-dialog,
+.color-dialog {
+	width: min(440px, 94vw);
+	padding: 0;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--bg-elevated);
+	color: var(--text);
+}
+
+.export-dialog::backdrop,
+.resolution-dialog::backdrop,
+.color-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.export-form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px;
+}
+
+.export-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.export-header h2 {
+	margin: 0;
+}
+
+.export-tabs {
+	display: flex;
+	gap: 6px;
+}
+
+.export-tabs button {
+	flex: 1;
+}
+
+.export-tabs button.is-active {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #ffffff;
+}
+
+.export-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.resolution-size {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.resolution-size .field {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+}
+
+.resolution-size .field input[type="number"] {
+	width: 100%;
+}
+
+.resolution-error {
+	margin: 0;
+	color: var(--danger);
+}
+
+.color-field input[type="color"] {
+	width: 100%;
+	height: 44px;
+	padding: 2px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--bg-input);
+	cursor: pointer;
+}
+
+.field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+/* The note wraps under its field and stays inside the label, so clicking it
+   toggles the setting it explains. */
+.field.has-note {
+	flex-wrap: wrap;
+	row-gap: 4px;
+}
+
+.field-note {
+	flex-basis: 100%;
+	color: var(--text-muted);
+	font-size: 11px;
+	line-height: 1.4;
+	padding-left: 10px;
+	border-left: 2px solid var(--border);
+}
+
+.field input[type="number"] {
+	font: inherit;
+	width: 10em;
+	background: var(--bg-input);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 6px 8px;
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.field input::placeholder {
+	color: var(--text-muted);
+}
+
+.field input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	accent-color: var(--accent);
+}
+
+.field input.is-invalid {
+	border-color: var(--danger);
+}
+
+.export-progress {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.progress-track {
+	height: 8px;
+	border-radius: 999px;
+	background: var(--bg-input);
+	overflow: hidden;
+}
+
+.progress-fill {
+	height: 100%;
+	width: 0;
+	background: var(--accent);
+	transition: width 0.15s linear;
+}
+
+.progress-label {
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.export-status {
+	margin: 0;
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.export-status.is-error {
+	color: #ff9a94;
+}
+
+.export-actions {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+}
+
+.toast-container {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	z-index: 100;
+}
+
+.toast {
+	max-width: 360px;
+	padding: 10px 12px;
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-left: 3px solid var(--accent);
+	border-radius: var(--radius);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+	opacity: 0;
+	transform: translateY(6px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+.toast-error {
+	border-left-color: var(--danger);
+}
+
+@media (max-width: 980px) {
+	.app-main {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr) auto;
+	}
+
+	.media-panel {
+		max-height: 22vh;
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 14px;
+		border-right: none;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.media-list {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.media-row {
+		min-width: 200px;
+	}
+
+	.preview-panel {
+		border-right: none;
+	}
+
+	.inspector {
+		max-height: 40vh;
+		border-top: 1px solid var(--border);
+	}
+}
